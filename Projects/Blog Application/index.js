@@ -2,8 +2,10 @@ const express = require("express");
 const app = express();
 const path = require("path");
 const userRoutes = require("./routes/user");
+const blogRoutes = require("./routes/blog");
 const mongoose = require("mongoose");
 const cookieParse = require("cookie-parser");
+const Blog = require("./models/blog");
 const { checkForAuthenticationCookie } = require("./middlewares/authentication");
 const PORT = 8000;
 
@@ -19,14 +21,17 @@ app.set("views",path.resolve("./views"));
 
 app.use(cookieParse());
 app.use(checkForAuthenticationCookie("token"));
-
-app.get("/",(req,res)=>{
+app.use(express.static(path.resolve("./public")));
+app.get("/",async (req,res)=>{
+    const allBlogs = await Blog.find({});
     return res.render("home",{
         user:req.user,
+        blogs:allBlogs,
     });
 })
 
 app.use("/user",userRoutes);
+app.use("/blog",blogRoutes)
 app.listen(PORT,()=>{
     console.log(`server running on http://localhost:${PORT}`);
 })
