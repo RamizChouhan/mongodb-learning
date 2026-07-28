@@ -6,22 +6,27 @@ const blogRoutes = require("./routes/blog");
 const mongoose = require("mongoose");
 const cookieParse = require("cookie-parser");
 const Blog = require("./models/blog");
+const User = require("./models/user")
 const { checkForAuthenticationCookie } = require("./middlewares/authentication");
 const PORT = 8000;
 
+//connection
 mongoose.connect('mongodb://localhost:27017/blogify')
         .then((e)=> console.log("Mongodb Connected"))
         .catch((e)=> console.log("Mongodb Not Connected"));
 
 
-
+//middleware
 app.use(express.urlencoded({extended:false}));
 app.set("view engine","ejs");
 app.set("views",path.resolve("./views"));
 
+
 app.use(cookieParse());
 app.use(checkForAuthenticationCookie("token"));
 app.use(express.static(path.resolve("./public")));
+
+//routes
 app.get("/",async (req,res)=>{
     const allBlogs = await Blog.find({});
     return res.render("home",{
@@ -31,7 +36,9 @@ app.get("/",async (req,res)=>{
 })
 
 app.use("/user",userRoutes);
-app.use("/blog",blogRoutes)
+app.use("/blog",blogRoutes);
+
+//port
 app.listen(PORT,()=>{
     console.log(`server running on http://localhost:${PORT}`);
 })
