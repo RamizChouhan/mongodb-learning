@@ -11,11 +11,8 @@
 
     <div class="container mt-3">
       <div class="row row-cols-3">
-
         <% blogs.forEach(blog=> { %>
           <div class="col mt-3">
-
-
             <div class="card" style="width: 18rem;">
               <img src="<%= blog.coverImageURL %>" class="card-img-top" style="height:250px; object-fit:cover;"
                 alt="Blog Image" />
@@ -23,12 +20,10 @@
                 <h5 class="card-title">
                   <%= blog.title %>
                 </h5>
-
                 <a href="/blog/<%= blog._id %>" class="btn btn-primary">View</a>
               </div>
             </div>
           </div>
-
           <% }) %>
       </div>
       <%- include("./partials/scripts") %>

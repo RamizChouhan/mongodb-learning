@@ -40,7 +40,7 @@ router.post("/signin", async (req, res) => {
 
 });
 
-router.get("/logout",(req,res)=>{
+router.get("/logout", (req, res) => {
     return res.clearCookie("token").redirect("/");
 })
 
