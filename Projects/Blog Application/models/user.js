@@ -43,8 +43,6 @@ userSchema.pre("save", async function () {
 
     this.salt = salt;
     this.password = hashedPassword;
-
-
 });
 
 userSchema.static("matchPasswordAndGenerateToken", async function (email, password) {

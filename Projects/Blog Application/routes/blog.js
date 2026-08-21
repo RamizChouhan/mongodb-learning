@@ -4,6 +4,8 @@ const path = require("path");
 const router = Router();
 const Blog = require("../models/blog");
 const Comment = require("../models/comment");
+
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     cb(null, path.resolve(`./public/upload`));
